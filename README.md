@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# РДТА · «Последний луч»
 
-## Getting Started
+Локальный прототип C2 по редакции 05. Вся страница собирается из этого каталога. Тарифы, телефоны и условия требуют проверки владельцами перед публикацией.
 
-First, run the development server:
+## Запуск
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Проверенная среда — Windows, Node 24.19.0 и Bun 1.4.2.
+
+```sh
+bun install --frozen-lockfile
+bun run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Открыть [localhost:3000](http://localhost:3000). Остановить dev перед проверкой production.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+bun run lint
+bun run build
+bunx tsc --noEmit
+bun run start -H 127.0.0.1 -p 3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+В другом терминале из того же каталога запустить тесты.
 
-## Learn More
+```sh
+bunx playwright install chromium webkit
+bunx playwright test --project=chromium --project=webkit
+bunx playwright test --project=chrome
+```
 
-To learn more about Next.js, take a look at the following resources:
+Последняя команда использует установленный Google Chrome. Переменная BASE_URL задаёт другой адрес локальной сборки. Тесты перехватывают запросы звонка и открытия карт. Для неудачных прогонов сохраняются трассы и снимки в test-results.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Структура
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `src/app` задаёт язык, метаданные, вход стилей и маршрут. Тема хранится в `src/globals.css`, шрифты и ссылки в `src/shared`.
+- `src/_pages/landing/model/content.ts` содержит данные для услуг, прайса, вопросов, номеров и точек карты. После изменения пересобрать приложение и сверить назначения.
+- `src/_pages/landing/ui` формирует HTML в порядке H, I, P, U, C, M. Вопросы открываются по [#CI](http://localhost:3000/#CI) и [#CP](http://localhost:3000/#CP). Общая ссылка [#C](http://localhost:3000/#C) оставляет оба вопроса без выделения.
+- `src/_pages/landing/client` обслуживает фокус, текущий раздел, переход шапки и параллакс.
+- `public/rtda` содержит исходные изображения и WOFF. Сайт не запрашивает внешние шрифты и не встраивает карту.
 
-## Deploy on Vercel
+## Движение · вторая редакция
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+При открытии корня страницы сверху слова заголовка поднимаются по очереди, затем появляются описание и ссылка. Вступление длится 1,42 с. CSS в `ui/landing.css` запускает его до гидратации. При переходе по якорю или начале взаимодействия текст сразу принимает конечное положение. Возврат наверх не повторяет вступление.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Фон шапки прозрачен при нулевой прокрутке. `client/header-shade.ts` использует Motion и плавно возвращает тёмный цвет за 400 мс. При возврате наверх фон исчезает за 520 мс. Промежуточная прозрачность сохраняется при смене направления.
+
+`client/parallax.ts` через GSAP сдвигает фотографии H, I, P, U и C относительно текста. Смещение зависит от положения секции в окне. Короткие фотографии при полном показе возвращаются в исходное положение. Карта, метки и точки фокуса неподвижны относительно своих секций. При уменьшении движения переход шапки мгновенный, вступление и параллакс отключены. В режиме системных контрастных цветов у шапки постоянный фон.
+
+## Приёмка
+
+При 320×568 перейти из шапки к условиям. Проверить обе суммы вместе с оговоркой, затем общую связь и возврат. Отдельно открыть оба вопроса из услуг. Проверить первую остановку Tab, возврат через историю, смену ширины у 720 и 1000 px и отключение движения во время прокрутки. Для ручной проверки внешних действий использовать перехват в тестах.
+
+Сборка не подтверждает доступность конкретного хостинга, понимание условий посетителями или фактический приём техники в каждой точке.
