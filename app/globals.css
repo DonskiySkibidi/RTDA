@@ -1,0 +1,178 @@
+:root {
+  --paper: #f3f4f4;
+  --ink: #141518;
+  --red: #ff431c;
+  --edge: clamp(32px, 5vw, 130px);
+  --line: #cdd0d1;
+  --height: max(100svh, 720px);
+  --heading: "Oswald Variable", Impact, sans-serif;
+  --diameter: min(36vw, calc(var(--height) * .555));
+}
+
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scrollbar-gutter: stable }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 500 16px/1.45 "Onest Variable", Arial, sans-serif }
+body:has(dialog[open]) { overflow: hidden }
+a,button { text-decoration: none; color: inherit; -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+button { border: 0; font: inherit; background: none; padding: 0; cursor: pointer; text-align: left }
+svg { flex-shrink: 0; display: block }
+a:focus-visible, button:focus-visible { outline: 3px solid #347bea; outline-offset: 5px }
+h1,h2,p { margin: 0 }
+main { position: relative; overflow: clip }
+.opening { position: relative }
+.opening section { height: var(--height); padding: 0 var(--edge); position: relative; display: flex; flex-direction: column }
+.intro { background: radial-gradient(ellipse at 74% 52%, #d7dadc 0%, #ebecee 28%, transparent 58%) }
+header,nav,.phone,.brand,.location,.book,.next,.next span,.credit,.row,.all,.toggle,.close { display: flex; align-items: center }
+header { min-height: clamp(84px, 11svh, 118px); justify-content: space-between; border-bottom: 1px solid var(--line); position: relative; z-index: 3 }
+.brand { gap: 16px; font-size: 13px; font-weight: 600; letter-spacing: -.025em; line-height: 1.15 }
+.brand svg { width: clamp(110px, 9.4vw, 168px); height: auto }
+nav { gap: clamp(26px, 3.2vw, 64px); letter-spacing: -.035em; font-weight: 550 }
+nav button { letter-spacing: inherit }
+nav > *, .location, .phone, .all { transition: color .18s }
+.phone { gap: 10px; font-size: clamp(18px, 1.4vw, 25px); letter-spacing: -.045em; font-weight: 650 }
+.phone svg:last-child { width: 17px }
+.toggle { display: none }
+.copy { position: relative; z-index: 2; width: fit-content; margin: auto 0 }
+.intro .copy { padding-bottom: clamp(66px, 9svh, 110px) }
+.location { gap: 8px; font-size: clamp(14px, 1.12vw, 20px); letter-spacing: -.025em; margin-bottom: clamp(18px, 2.45svh, 32px) }
+.location svg { color: #e13715; width: 19px }
+h1, h2 { font: 675 min(8.1vw, calc(var(--height) * .126), 190px)/1.055 var(--heading); letter-spacing: -.033em; text-transform: uppercase; margin-left: -.04em }
+.copy p { margin: clamp(22px, 3.6svh, 48px) 0 clamp(24px, 3.8svh, 54px); max-width: min(33vw, 27em); font-size: clamp(17px, 1.35vw, 26px); line-height: 1.42; font-weight: 455; letter-spacing: -.027em; color: #44474b; text-wrap: pretty }
+.book { gap: clamp(24px, 2.5vw, 54px); border-radius: 100px; background: var(--red); color: #141213; font-size: clamp(16px,1.22vw,22px); font-weight: 650; letter-spacing: -.025em; padding: 0 1.5em 0 1.65em; min-height: clamp(56px, 7.3svh, 82px); justify-content: space-between; transition: background .2s, color .2s, transform .2s }
+.book svg { width: 1.25em; height: auto; stroke-width: 2.2; transition: transform .24s }
+.book:active { transform: scale(.97) }
+.next, .credit { position: absolute; bottom: clamp(24px, 4.4svh, 60px); z-index: 2; gap: 14px; letter-spacing: -.025em }
+.next { font-size: 14px }
+.next span,.credit i,.close { border-radius: 50%; border: 1px solid #aeb1b4; justify-content: center; width: 44px; height: 44px; transition: color .2s, background .2s, border-color .2s }
+.next svg { width: 19px }
+.credit { right: var(--edge); color: #55595f; line-height: 1.4; font-size: 14px; text-align: right; opacity: var(--caption, 1) }
+.credit:focus-visible { opacity: 1; background: var(--paper) }
+.credit strong { font-weight: 600; color: var(--ink); display: block; font-size: 16px }
+.credit i { display: grid; place-items: center; font: 600 15px Georgia; width: 25px; height: 25px; color: var(--ink) }
+.diagnostics { background: #17191c; color: white; outline: none }
+.diagnostics h2 { font-size: min(6.6vw, 10.8svh, 155px) }
+.diagnostics p { color: #d3d5d8; max-width: min(36vw,26em) }
+.price { display: flex; align-items: baseline; gap: 12px; font-size: clamp(17px, 1.35vw, 26px); letter-spacing: -.03em }
+.price strong { font-size: 2.1em; letter-spacing: -.05em; font-weight: 600 }
+.copy .terms { margin-top: 6px; font-size: clamp(16px, 1.2vw, 24px) }
+
+/* The sticky instrument spans both sections. All geometry is relative to the disc. */
+.rig {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  --turn: 0; --travel: 0; --fire: 0;
+}
+.mount { position: sticky; top: 0; height: var(--height); overflow: clip }
+.wheel {
+  width: var(--diameter); aspect-ratio: 1; position: absolute; top: 53%; left: 72.5%;
+  transform: translate(-50%, -50%);
+  color: color-mix(in srgb, #767a7f, #a5a9ae calc(100% * var(--turn)));
+}
+.disc,.axis,.gauge,.nozzle,.part,.shaft,.spray { position: absolute }
+.disc {
+  inset: 0; border-radius: 50%; background: var(--red);
+  transform: scale(calc(1 - var(--turn) * .74)); opacity: calc(1 - var(--turn));
+}
+.gauge { width: 124%; inset: -12%; transform: rotate(calc(90deg * var(--turn))); opacity: .8 }
+.axis { width: 136%; height: 1px; top: 50%; left: -18%; background: linear-gradient(to right, currentColor 3%,transparent 3% 97%,currentColor 97%) }
+.vertical { transform: rotate(90deg) }
+.nozzle {
+  width: 100%; aspect-ratio: 1;
+  left: calc(-53% + 53% * var(--turn)); top: calc(55% - 50% * var(--turn));
+}
+.shaft { inset: 0; will-change: transform; transform: rotate(calc(-68deg - 44.5deg * var(--turn))) scale(calc(1 - .41 * var(--turn))) }
+.part {
+  width: 153%; height: auto; left: 47.13%; top: 23.7%;
+  filter: grayscale(.85) contrast(1.13) brightness(1.3) drop-shadow(-.014em .055em .045em rgb(22 15 13 / .24));
+  font-size: var(--diameter);
+}
+.spray { width: 110%; top: 50%; left: -5%; transform-origin: 50% 0; transform: scale(var(--fire)); opacity: var(--fire) }
+.running .spray { animation: pulse 680ms ease-out 3 }
+@keyframes pulse {
+  0% { scale: .35; opacity: .28 }
+  24% { opacity: 1 }
+  76% { scale: 1.06; opacity: .9 }
+  100% { scale: 1.08; opacity: .28 }
+}
+@keyframes enter { from { translate: 25% 0; opacity: 0 } 25% { opacity: 1 } to { translate: 0 0; opacity: 1 } }
+@keyframes expand { from { scale: .38; opacity: 0 } to { scale: 1; opacity: 1 } }
+@keyframes rotate { from { rotate: -48deg; opacity: 0 } to { rotate: 0deg; opacity: .8 } }
+@media (prefers-reduced-motion: no-preference) {
+  .part { animation: enter 1.05s cubic-bezier(.16,.78,.2,1) both }
+  .disc { animation: expand .85s cubic-bezier(.18,.73,.22,1) }
+  .gauge { animation: rotate 1.2s cubic-bezier(.18,.73,.22,1) both }
+}
+.no-image :is(.rig,.credit) { display:none }
+.no-image .copy { margin-inline: auto }
+
+/* Contact and navigation sheets */
+dialog { padding: 0; border: 0; border-radius: 24px; width: min(92vw,510px); background: var(--paper); color: var(--ink); max-height: 90dvh; overscroll-behavior: contain }
+dialog::backdrop { background: #090b10a8 }
+.sheet { padding: clamp(24px, 4vw, 40px); font-size: 17px; letter-spacing: -.025em }
+.close { position: absolute; right: 20px; top: 20px; width: 40px; height: 40px }
+.sheet h2 { font-size: clamp(32px, 5vw, 46px); line-height: 1.05; margin: 0 34px 26px 0 }
+.sheet p { margin: 16px 0 }
+.sheet p a { text-decoration: underline; text-underline-offset: .15em }
+.sheet .book { margin-top: 30px; width: 100%; min-height: 57px; font-size: 16px; gap: 8px }
+.sheet nav { display: grid; gap: 0 }
+.row,.sheet nav > * { border-top: 1px solid var(--line); padding: 18px 0; font-size: 21px; font-weight: 600; letter-spacing: -.035em }
+.row,.all { justify-content: space-between }
+.row svg,.all svg { color: #db3513 }
+.row small { display: block; color: #585c61; font-size: 15px; font-weight: 450; margin-top: 2px; letter-spacing: -.02em }
+.all { width: 100%; margin-top: 18px; font-weight: 550; letter-spacing: -.03em }
+@media (hover: hover) {
+  nav > *:hover,.location:hover,.phone:hover,.row:hover,.all:hover { color: #c92f12 }
+  .book:hover,.next:hover span,.credit:hover i,.close:hover { background: var(--ink); color: white; border-color: var(--ink) }
+  .diagnostics .book:hover { background: white; color: var(--ink) }
+  .book:hover svg { transform: translate(2px,-2px) }
+}
+@media (max-width: 1080px) {
+  .brand span { display: none }
+  .copy p { max-width: 40vw }
+}
+@media (max-width: 800px) {
+  :root { --edge: 5.3vw; --height: max(100svh, 800px); --diameter: min(68vw, calc(var(--height) * .328)) }
+  header { min-height: 68px; gap: 18px }
+  header nav,.location,.phone svg,.credit span { display: none }
+  .next { bottom: 17px; font-size: 0; gap: 0 }
+  .next span { width: 36px; height: 36px }
+  .brand svg { width: 98px }
+  .phone { margin-left: auto; font-size: 16px; min-height: 44px }
+  .toggle { display: flex; justify-content: flex-end; width: 36px; height: 44px }
+  .toggle svg { width: 26px; height: 26px }
+  .intro .copy { margin: 0; padding: clamp(26px, 4svh, 54px) 0 0; width: 100% }
+  h1 { font-size: min(10.82vw, calc(var(--height) * .072)); line-height: 1.06 }
+  h1 br:first-child { display: none }
+  .copy p { font-size: clamp(16px,3.8vw,19px); margin: 18px 0 22px; max-width: 26em }
+  .book { min-height: 54px; font-size: 16px }
+  .credit { right: var(--edge); bottom: 20px; padding: 8px; margin: -8px }
+  .wheel {
+    left: 50%;
+    top: calc(75% - 15px - (73% - 15px - var(--diameter) * .73) * var(--travel));
+    transform: translate(-50%, -50%) scale(calc(1 - .12 * var(--travel)));
+  }
+  .diagnostics .copy { margin: auto 0 0; padding-bottom: max(36px, 6svh) }
+  .diagnostics h2 { font-size: min(10vw, calc(var(--height) * .061)) }
+  .diagnostics h2 { line-height: 1.1 }
+  .copy .terms { max-width: 25em; margin-bottom: 22px }
+  .price strong { font-size: 30px }
+}
+@media (min-width: 481px) and (max-width: 800px) {
+  :root { --height: max(100svh, 910px) }
+  .intro .copy { padding-top: 40px }
+  .copy p { max-width: 100% }
+}
+@media (max-width: 480px) {
+  .book { width: 100% }
+  .diagnostics h2 { font-size: 10vw; line-height: 1.08 }
+  .sheet .book { padding-inline: 16px; font-size: 15px }
+}
+@media (max-width: 370px) {
+  header { gap: 8px }
+  .phone { font-size: 14px }
+  .brand svg { width: 86px }
+  .book { padding: 0 17px; gap: 5px; font-size: 15px }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  *, *::before,*::after { animation: none !important; transition: none !important }
+}

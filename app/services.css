@@ -1,0 +1,159 @@
+/* The pump comes into alignment before its three lines fill. */
+header nav { gap: clamp(18px, 2.45vw, 58px) }
+@media (min-width: 481px) {
+  .opening .book { width: fit-content }
+}
+.pump, #prices, #about, #contacts {
+  position: relative; display: grid; align-items: center;
+  font-size: clamp(17px,1.35vw,25px); letter-spacing: -.03em;
+  padding: clamp(80px, 9vw, 190px) var(--edge);
+}
+.pump {
+  --fit: 1; --arc: 1; --flow: 1; --line: #18181a62;
+  grid-template-columns: 48% 45%; gap: 7%; background: var(--red);
+  min-height: max(720px, 100svh); overflow: clip;
+}
+.pump h2, #prices h2, #about h2, #contacts h2 { font-size: min(7.5vw,160px); line-height: 1.06 }
+.pump h2 { font-size: min(6.7vw,154px); white-space: nowrap }
+.pump-text > p, #contacts p, .facts p { margin: 1.5em 0; max-width: 32em; font-weight: 470; line-height: 1.45; text-wrap: pretty }
+.pump-visual { position: relative; width: 100%; aspect-ratio: 1; margin: auto }
+.pump-rim, .pump-photo, .assembly { position: absolute; width: 100% }
+.assembly { inset: 0 }
+.pump-rim { transform: rotate(calc(-50deg * (1 - var(--fit)))) }
+.pressure { stroke-dashoffset: calc(1 - var(--arc)) }
+.pump-photo {
+  overflow: visible; top: 17.2%;
+  transform: translateX(calc(16% * (1 - var(--fit)))) rotate(calc(38deg * (1 - var(--fit)))) scale(calc(.78 + .22 * var(--fit)));
+}
+.pump-photo image { filter: grayscale(.85) contrast(1.25) brightness(.93) drop-shadow(6px 25px 20px #48150566) }
+.pipes { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--flow)) }
+.pipes .fuel { stroke-dasharray: .13 .07; stroke-dashoffset: calc((1 - var(--flow)) * 1.18); opacity: var(--flow) }
+.pump-info { position: absolute; bottom: -6%; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; min-height: 40px; font-size: clamp(14px, 1.1vw, 20px); font-weight: 600 }
+.pump-info span { border: 1px solid; border-radius: 50%; width: 22px; text-align: center; font: bold 14px/20px Georgia }
+.pump-visual:not(:has(.assembly)) { display: none }
+.pump:not(:has(.assembly)) { display: block; min-height: auto }
+.pump:not(:has(.assembly)) .pump-text { margin: auto; width: min(100%, 34em) }
+dl,dd,h3 { margin: 0 }
+dl > div { display: grid; align-items: baseline; grid-template-columns: 1fr auto; column-gap: 16px; border-top: 1px solid var(--line); padding-block: 1em }
+dl > div:last-child { border-bottom: 1px solid var(--line) }
+dd { font-weight: 650; white-space: nowrap }
+.pump .pump-note { font-size: .9em; margin: 1em 0 1.9em }
+.pump .book { background: var(--ink); color: white; width: fit-content }
+.pump .book:hover { background: white; color: var(--ink) }
+
+/* Prices stay in the document so they are searchable and linkable. */
+#prices, #contacts { grid-template-columns: 39% 54%; gap: 7%; align-items: start }
+.price-side { position: sticky; top: min(13svh, 146px); align-self: start }
+.price-index { position: relative; display: grid; gap: 0; margin: clamp(32px, 5svh, 78px) 0; padding-left: 1.2em; font-size: clamp(16px,1.35vw,25px) }
+.price-index::before, .price-index::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--line) }
+.price-index::after { background: var(--red); transform-origin: top; transform: scaleY(var(--read,0)) }
+.price-index a { padding-block: .52em; color: #595c62; width: fit-content }
+.price-index a[aria-current] { color: var(--ink); font-weight: 700 }
+.price-index a:hover { color: #bd2f10 }
+.price-side .book { width: fit-content }
+.group { scroll-margin-top: 9svh }
+.group + .group { margin-top: clamp(56px, 6vw, 120px) }
+.group h3, .facts h3 { font-weight: 620; font-size: clamp(28px, 2.9vw, 72px); letter-spacing: -.05em; line-height: 1.12; text-wrap: balance }
+.group p { color: #494c50; margin-top: .8em; max-width: 30em; text-wrap: pretty }
+.group dl { margin-top: 1.6em }
+.group dl > div { font-size: 1.14em; padding-block: 1.05em; line-height: 1.29 }
+.description { font-weight: 450; color: #51555a; white-space: normal; font-size: .82em; line-height: 1.45; grid-column: 1/-1; margin-top: .45em; max-width: 29em; text-wrap: pretty }
+.description strong { display: block; margin-top: .5em; color: #b82d0d; font-weight: 600 }
+.rack { width: 100%; margin-bottom: clamp(22px, 3vw, 60px); overflow: hidden }
+.no-image .rack, main:has(.no-image) .rack { display: none }
+.sleeve {
+  transform: translateX(calc(clamp(0, 1.20 - var(--slide, 1) * 1.85 + var(--order) * .21, 1) * 560px));
+  filter: grayscale(.85) contrast(1.13) brightness(1.3) drop-shadow(-8px 18px 12px #23160644);
+}
+.select-part {
+  display: flex; justify-content: space-between; align-items: center; gap: 2em;
+  padding: .9em 1.4em; border-radius: 100px; border: 1px solid; margin-top: 2em;
+  font-size: clamp(16px,1.22vw,22px); font-weight: 620; letter-spacing: -.025em;
+  transition: background .2s, color .2s;
+}
+.select-part:hover { background: var(--ink); color: white }
+
+/* A counter advances with the three paragraphs. */
+#about { --step: 0; grid-template-columns: 46% 45%; gap: 9%; background: #17191c; color: var(--paper); align-items: start; padding-block: 0 }
+.meter { position: sticky; top: 0; height: 100svh; display: grid; place-items: center }
+.dial { position: relative; width: min(100%, 73svh); aspect-ratio: 1; color: #afb3b9 }
+.dial svg { width: 100%; transform: rotate(-210deg) }
+.reading { stroke-dasharray: 1; stroke-dashoffset: calc(.84 - var(--step) * .32) }
+.pointer { transform: rotate(calc(147.6deg + 115.2deg * var(--step))) }
+.values { overflow: clip; width: 70%; height: 50%; position: absolute; inset: 25% 15% }
+.reel { height: 100%; transform: translateY(calc(-100% * var(--step))) }
+.reel > div { height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #dadbdd; font-weight: 500; font-size: min(1.65vw,3svh); gap: .75em }
+.reel b { color: var(--paper); font: 600 min(11vw,19svh)/1.15 var(--heading); letter-spacing: -.045em }
+.facts { padding: 14svh 0 24svh }
+.facts h2 { margin-bottom: 6svh }
+.facts article { position: relative; border-top: 1px solid #44474b; min-height: 47svh; display: grid; align-content: center; padding: 7svh 0 }
+.facts article::after { content: ""; position: absolute; top: -1px; width: 100%; height: 3px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .42s ease }
+.facts .current::after { transform: scaleX(1) }
+.facts p { color: #c3c6cb; margin-bottom: 0; max-width: 28em }
+.facts .current p { color: #f0f1f2 }
+
+/* Contact directory */
+#contacts { padding-block: clamp(86px,10vw,230px) }
+#contacts h2 { font-size: min(6.6vw,146px) }
+#contacts p { max-width: 23em }
+#contacts .row { font-size: clamp(24px, 2.25vw, 64px); padding: .8em 0; letter-spacing: -.045em }
+#contacts .row svg { width: 1em; height: 1em; transition: transform .2s }
+#contacts .row:hover svg { transform: translate(2px,-2px) }
+#contacts .row small { font-size: max(16px,.59em); padding-right: 1em; line-height: 1.34; margin-top: .38em }
+#contacts .addresses p { display: flex; margin-top: 0; align-items: center; gap: 10px; font-size: .88em }
+.addresses p svg { color: #ce3010 }
+footer { margin: 0 var(--edge); padding-block: 42px; display: flex; align-items: center; justify-content: space-between; gap: 24px; border-top: 1px solid var(--line); font-size: 15px; letter-spacing: -.02em }
+footer > a:last-child { display: flex; align-items: center; gap: 12px }
+footer > a:last-child svg { transform: rotate(180deg) }
+footer button { color: #51555a }
+footer button:hover, footer > a:last-child:hover { color: #bf2c0f }
+
+@media (min-width: 801px) and (max-width: 1180px) {
+  header nav { gap: 1.65vw; font-size: 15px }
+  .pump { grid-template-columns: 43% 51%; gap: 6% }
+  .pump-info { bottom: -11% }
+  .pump .book, .price-side .book { padding-inline: 1.1em; gap: 10px; font-size: 15px }
+}
+@media (min-width: 801px) and (max-height: 680px) {
+  .price-side { position: static }
+  .price-index { margin-block: 24px }
+}
+@media (max-width: 800px) {
+  .pump, #prices, #about, #contacts { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding-block: 64px; font-size: 17px }
+  .pump h2, #prices h2, #about h2, #contacts h2 { font-size: min(12vw,76px) }
+  .pump { min-height: auto; padding-top: 40px }
+  .pump-visual { width: min(90%,400px); margin-bottom: 72px }
+  .pump-info { bottom: -14%; min-width: max-content; min-height: 36px }
+  .pump-text > p { margin-block: 20px }
+  .pump dl { font-size: 16px }
+  .pump .book, .price-side .book { width: min(100%,345px) }
+  .price-side { position: static }
+  .price-side h2 br { display: none }
+  .price-index { margin-block: 26px; font-size: 17px }
+  .price-side .book { display: none }
+  .select-part { width: min(100%,345px) }
+  .price-groups { margin-top: 20px }
+  .group dl > div { font-size: 1em; gap: 0 12px }
+  .group .description { font-size: 15px }
+  #about { padding-block: 0 }
+  .meter { z-index: 1; height: 41svh; min-height: 245px; margin-inline: calc(-1 * var(--edge)); background: linear-gradient(#17191c 92%, transparent) }
+  .dial { width: clamp(223px,36svh,68vw) }
+  .reel b { font-size: clamp(56px,9svh,17vw) }
+  .reel > div { font-size: clamp(14px,2.1svh,3.8vw); gap: 6px }
+  .facts { padding: 28px 0 16svh }
+  .facts h2 { margin-bottom: 36px }
+  .facts article { min-height: 43svh; padding: 40px 0 }
+  .facts p { margin-top: 18px }
+  .addresses { margin-top: 48px }
+  #contacts .row { font-size: 24px }
+  footer { flex-wrap: wrap; font-size: 14px; padding-block: 26px }
+  footer button { order: 2; flex-basis: 100% }
+}
+@media (max-height: 520px) {
+  .meter { display: none }
+  #about { display: block; padding-block: 60px }
+  .facts { padding: 0 }
+}
+@media (prefers-reduced-motion: reduce) {
+  .facts article::after { transition: none }
+}

@@ -1,4 +1,4 @@
-import { Landing } from "@/_pages/landing";
+import Landing from "./landing";
 
 export default function Page() {
   return <Landing />;
